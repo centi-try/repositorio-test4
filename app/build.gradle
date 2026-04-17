@@ -1,5 +1,15 @@
 apply plugin: 'com.android.application'
 
+// Load the Google Maps API key from local.properties (which is gitignored)
+// so that the key is not committed to source control. Developers should add
+// the line `MAPS_API_KEY=YOUR_REAL_KEY` to their local.properties file.
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader -> localProperties.load(reader) }
+}
+def mapsApiKey = localProperties.getProperty('MAPS_API_KEY', 'YOUR_KEY_HERE')
+
 android {
     compileSdkVersion 30
     buildToolsVersion "30.0.1"
@@ -12,6 +22,8 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        resValue "string", "google_maps_key", mapsApiKey
     }
 
     buildTypes {
